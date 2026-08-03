@@ -1,5 +1,5 @@
 django
-crispy-forms
+django-crispy-forms
 crispy-bootstrap4
 pillow
 numpy
