@@ -14,6 +14,9 @@ services:
     ports:
       - "8000:8000"
     environment:
+      SECRET_KEY: ${SECRET_KEY:?SECRET_KEY must be set in .env for production}
+      DEBUG: ${DEBUG:-false}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-*}
       DB_ENGINE: postgres
       DB_NAME: jeldem
       DB_USER: jeldem
