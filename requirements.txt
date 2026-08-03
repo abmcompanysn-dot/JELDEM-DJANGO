@@ -1,0 +1,19 @@
+django
+crispy-forms
+crispy-bootstrap4
+pillow
+numpy
+opencv-contrib-python<5
+gtts
+playsound==1.2.2
+pyzbar
+# setuptools<81 keeps pkg_resources around -- face_recognition_models still
+# imports it directly and newer setuptools dropped it.
+setuptools<81
+dlib-bin
+face_recognition_models
+psycopg2-binary
+gunicorn
+# face_recognition itself is installed separately in the Dockerfile with
+# --no-deps (its declared "dlib" dependency would otherwise try to compile
+# dlib from source instead of using the dlib-bin prebuilt wheel above).

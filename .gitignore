@@ -1,0 +1,9 @@
+venv/
+cv_service/venv/
+__pycache__/
+*.pyc
+db.sqlite3
+dataset/
+cv_service/models/*.pt
+cv_service/models/*.task
+.env

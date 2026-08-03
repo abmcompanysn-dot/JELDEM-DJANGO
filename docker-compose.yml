@@ -1,0 +1,49 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: jeldem
+      POSTGRES_USER: jeldem
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-jeldem}
+    volumes:
+      - jeldem-postgres-data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  jeldem-web:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DB_ENGINE: postgres
+      DB_NAME: jeldem
+      DB_USER: jeldem
+      DB_PASSWORD: ${DB_PASSWORD:-jeldem}
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      # cam-reverse runs natively on the host, not in a container -- see
+      # Face_Recog/camera_stream.py for why. host-gateway lets this container
+      # (Linux, incl. on a real Linux VM/host) reach whatever is listening on
+      # the Docker host's own network at port 5000.
+      CAM_BRIDGE_HOST: ${CAM_BRIDGE_HOST:-host.docker.internal:5000}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - jeldem-media:/app/media
+    depends_on:
+      - postgres
+    restart: unless-stopped
+
+  jeldem-cv-service:
+    build: ./cv_service
+    environment:
+      CAM_BRIDGE_HOST: ${CAM_BRIDGE_HOST:-host.docker.internal:5000}
+      JELDEM_HOST: jeldem-web:8000
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - jeldem-web
+    restart: unless-stopped
+
+volumes:
+  jeldem-postgres-data:
+  jeldem-media:

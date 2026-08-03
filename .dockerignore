@@ -1,0 +1,8 @@
+venv/
+cv_service/venv/
+__pycache__/
+*.pyc
+db.sqlite3
+dataset/
+.git/
+media/
